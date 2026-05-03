@@ -1,0 +1,186 @@
+-- 💀 MG PAINEL ROBLOX - V28 TOTAL SUPREME (FULL OPTIONS) 💀
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local Stats = game:GetService("Stats")
+local Camera = workspace.CurrentCamera
+local LocalPlayer = Players.LocalPlayer
+
+-- 1. MENSAGEM DE INÍCIO AMPLIADA
+local WelcomeGui = Instance.new("ScreenGui", game.CoreGui)
+local WFrame = Instance.new("Frame", WelcomeGui)
+WFrame.Size = UDim2.new(0, 450, 0, 220); WFrame.Position = UDim2.new(0.5, -225, 0.5, -110)
+WFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10); Instance.new("UICorner", WFrame)
+local WStroke = Instance.new("UIStroke", WFrame); WStroke.Color = Color3.fromRGB(255, 0, 0); WStroke.Thickness = 2
+
+local WText = Instance.new("TextLabel", WFrame)
+WText.Size = UDim2.new(1, -40, 0, 120); WText.Position = UDim2.new(0, 20, 0, 20)
+WText.Text = "🚨 AVISO IMPORTANTE 🚨\n\nBem-vindo à versão de teste do MG PAINEL ROBLOX!\n\nVocê está usando a versão gratuita. Para desbloquear todas as funções exclusivas e o Bypass avançado, adquira a versão Premium no nosso Discord oficial."
+WText.TextColor3 = Color3.new(1, 1, 1); WText.TextWrapped = true; WText.Font = Enum.Font.GothamBold; WText.TextSize = 16; WText.BackgroundTransparency = 1
+
+local WLink = Instance.new("TextButton", WFrame)
+WLink.Size = UDim2.new(0.7, 0, 0, 45); WLink.Position = UDim2.new(0.15, 0, 0.7, 10)
+WLink.BackgroundColor3 = Color3.fromRGB(255, 0, 0); WLink.Text = "ENTRAR NO DISCORD (CLIQUE)"; WLink.TextColor3 = Color3.new(1, 1, 1); WLink.Font = Enum.Font.GothamBlack
+Instance.new("UICorner", WLink)
+
+WLink.MouseButton1Click:Connect(function() 
+    setclipboard("https://discord.gg/KCrcubaWhc")
+    WLink.Text = "LINK COPIADO!"; task.wait(1)
+    WelcomeGui:Destroy()
+end)
+
+-- 2. CONFIGURAÇÕES TOTAIS
+local Settings = {
+    Aimbot = false, Aimlock = false,
+    EspBox = false, EspHealth = false, EspLine = false,
+    Spinbot = false, SpinSpeed = 80, YeetForce = false,
+    InfJump = false, FallDelay = -12,
+    SpeedEnabled = false, WalkSpeed = 16,
+    Noclip = false, FpsCounter = false,
+    FovRadius = 150, FovVisible = false,
+    MainColor = Color3.fromRGB(255, 0, 0),
+    R = 255, G = 0, B = 0
+}
+
+local FOVCircle = Drawing.new("Circle")
+FOVCircle.Thickness = 1; FOVCircle.Filled = false
+
+-- 3. GUI PRINCIPAL
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+local Main = Instance.new("Frame", ScreenGui)
+Main.Size = UDim2.new(0, 520, 0, 440); Main.Position = UDim2.new(0.5, -260, 0.5, -220)
+Main.BackgroundColor3 = Color3.fromRGB(10, 10, 10); Main.Visible = false; Instance.new("UICorner", Main)
+
+local Title = Instance.new("TextLabel", Main)
+Title.Size = UDim2.new(1, 0, 0, 50); Title.Text = "MG PAINEL ROBLOX"; Title.TextColor3 = Color3.fromRGB(255, 0, 0)
+Title.Font = Enum.Font.GothamBlack; Title.TextSize = 24; Title.BackgroundTransparency = 1
+
+local OpenBtn = Instance.new("TextButton", ScreenGui); OpenBtn.Draggable = true
+OpenBtn.Size = UDim2.new(0, 65, 0, 65); OpenBtn.Position = UDim2.new(0.5, -32, 0, 20)
+OpenBtn.BackgroundColor3 = Color3.fromRGB(15, 15, 15); OpenBtn.Text = "☢️"; OpenBtn.TextColor3 = Color3.new(1,0,0); OpenBtn.TextSize = 40
+Instance.new("UICorner", OpenBtn).CornerRadius = UDim.new(1, 0)
+OpenBtn.MouseButton1Click:Connect(function() Main.Visible = not Main.Visible end)
+
+local FPSLabel = Instance.new("TextButton", ScreenGui); FPSLabel.Draggable = true
+FPSLabel.Size = UDim2.new(0, 100, 0, 35); FPSLabel.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+FPSLabel.TextColor3 = Settings.MainColor; FPSLabel.Visible = false; Instance.new("UICorner", FPSLabel)
+
+-- 4. SISTEMA DE ABAS
+local Pages = {}
+local Sidebar = Instance.new("Frame", Main)
+Sidebar.Size = UDim2.new(0, 130, 1, -70); Sidebar.Position = UDim2.new(0, 15, 0, 60); Sidebar.BackgroundTransparency = 1
+Instance.new("UIListLayout", Sidebar).Padding = UDim.new(0, 8)
+local Container = Instance.new("Frame", Main)
+Container.Size = UDim2.new(1, -170, 1, -70); Container.Position = UDim2.new(0, 155, 0, 60); Container.BackgroundTransparency = 1
+
+local function CreatePage(name)
+    local sc = Instance.new("ScrollingFrame", Container)
+    sc.Size = UDim2.new(1, 0, 1, 0); sc.BackgroundTransparency = 1; sc.Visible = false; sc.ScrollBarThickness = 0
+    Instance.new("UIListLayout", sc).Padding = UDim.new(0, 10)
+    Pages[name] = sc
+    local btn = Instance.new("TextButton", Sidebar)
+    btn.Size = UDim2.new(1, 0, 0, 35); btn.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+    btn.Text = name; btn.TextColor3 = Color3.new(1, 1, 1); btn.Font = Enum.Font.GothamBold; Instance.new("UICorner", btn)
+    btn.MouseButton1Click:Connect(function() for _, p in pairs(Pages) do p.Visible = false end; sc.Visible = true end)
+end
+
+CreatePage("ARMA"); CreatePage("VISUAL"); CreatePage("PLAYER"); CreatePage("TROLL"); CreatePage("OUTROS"); CreatePage("STATUS")
+Pages["ARMA"].Visible = true
+
+-- 5. COMPONENTES
+local function AddToggle(name, page, key)
+    local t = Instance.new("TextButton", page)
+    t.Size = UDim2.new(0.95, 0, 0, 38); t.BackgroundColor3 = Color3.fromRGB(25, 25, 25); t.Text = name..": OFF"
+    t.TextColor3 = Color3.new(0.5, 0.5, 0.5); t.Font = Enum.Font.GothamBold; Instance.new("UICorner", t)
+    t.MouseButton1Click:Connect(function()
+        Settings[key] = not Settings[key]
+        t.Text = name..": "..(Settings[key] and "ON" or "OFF")
+        t.TextColor3 = Settings[key] and Color3.new(1, 0, 0) or Color3.new(0.5, 0.5, 0.5)
+        if key == "FpsCounter" then FPSLabel.Visible = Settings[key] end
+    end)
+end
+
+local function AddInput(text, page, key)
+    local i = Instance.new("TextBox", page)
+    i.Size = UDim2.new(0.95, 0, 0, 35); i.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+    i.PlaceholderText = text; i.Text = ""; i.TextColor3 = Color3.new(1, 1, 1); Instance.new("UICorner", i)
+    i.FocusLost:Connect(function() Settings[key] = tonumber(i.Text) or Settings[key] end)
+end
+
+-- 6. DISTRIBUIÇÃO DAS FUNÇÕES
+AddToggle("Aimbot Suave", Pages.ARMA, "Aimbot"); AddToggle("Aimlock Head", Pages.ARMA, "Aimlock")
+AddToggle("ESP Box (Moldura)", Pages.VISUAL, "EspBox"); AddToggle("ESP Vida", Pages.VISUAL, "EspHealth"); AddToggle("ESP Linha", Pages.VISUAL, "EspLine")
+AddToggle("Mostrar FOV", Pages.VISUAL, "FovVisible"); AddInput("Tamanho FOV", Pages.VISUAL, "FovRadius")
+
+AddToggle("Speed Hack", Pages.PLAYER, "SpeedEnabled"); AddInput("Velocidade (Número)", Pages.PLAYER, "WalkSpeed")
+AddToggle("Infinite Jump", Pages.PLAYER, "InfJump"); AddInput("Pulo Delay", Pages.PLAYER, "FallDelay")
+AddToggle("Noclip Reforçado", Pages.PLAYER, "Noclip")
+
+AddToggle("Spinbot", Pages.TROLL, "Spinbot"); AddToggle("Shield (Yeet Force)", Pages.TROLL, "YeetForce"); AddInput("Spin Speed", Pages.TROLL, "SpinSpeed")
+
+AddToggle("Ativar Contador FPS", Pages.STATUS, "FpsCounter")
+local LinkBtn = Instance.new("TextButton", Pages.STATUS)
+LinkBtn.Size = UDim2.new(0.95, 0, 0, 60); LinkBtn.BackgroundColor3 = Color3.fromRGB(20,20,20); LinkBtn.Text = "🔑 KEY SERVE 🔑\nLOJA DE PAINEL\nhttps://discord.gg/KCrcubaWhc"; LinkBtn.TextColor3 = Color3.new(1,0,0); Instance.new("UICorner", LinkBtn)
+LinkBtn.MouseButton1Click:Connect(function() setclipboard("https://discord.gg/KCrcubaWhc") end)
+
+-- 7. ESP ENGINE
+local espCache = {}
+local function makeEsp(plr)
+    local b = Drawing.new("Square"); b.Thickness = 2; b.Filled = false; b.Visible = false
+    local l = Drawing.new("Line"); l.Visible = false
+    local h = Drawing.new("Line"); h.Thickness = 2; h.Visible = false
+    espCache[plr] = {Box = b, Line = l, Health = h}
+end
+Players.PlayerAdded:Connect(makeEsp); for _, p in pairs(Players:GetPlayers()) do if p ~= LocalPlayer then makeEsp(p) end end
+
+-- 8. LOOPS DE EXECUÇÃO
+RunService.RenderStepped:Connect(function()
+    if Settings.FpsCounter then FPSLabel.Text = "FPS: "..math.floor(1/RunService.RenderStepped:Wait()) end
+    FOVCircle.Visible = Settings.FovVisible; FOVCircle.Radius = Settings.FovRadius; FOVCircle.Position = Vector2.new(Camera.ViewportSize.X/2, Camera.ViewportSize.Y/2); FOVCircle.Color = Color3.new(1,0,0)
+
+    local target = nil; local distHead = Settings.FovRadius
+    for plr, obj in pairs(espCache) do
+        local char = plr.Character; local head = char and char:FindFirstChild("Head"); local hum = char and char:FindFirstChild("Humanoid")
+        if head and hum and hum.Health > 0 then
+            local pos, vis = Camera:WorldToViewportPoint(head.Position)
+            if vis then
+                local sY = 3800/pos.Z; local sX = 2400/pos.Z
+                obj.Box.Visible = Settings.EspBox; obj.Box.Size = Vector2.new(sX, sY); obj.Box.Position = Vector2.new(pos.X-sX/2, pos.Y-sY/2); obj.Box.Color = Color3.new(1,0,0)
+                obj.Line.Visible = Settings.EspLine; obj.Line.From = Vector2.new(Camera.ViewportSize.X/2, Camera.ViewportSize.Y); obj.Line.To = Vector2.new(pos.X, pos.Y+sY/2); obj.Line.Color = Color3.new(1,0,0)
+                obj.Health.Visible = Settings.EspHealth; obj.Health.From = Vector2.new(pos.X-sX/2-5, pos.Y+sY/2); obj.Health.To = Vector2.new(pos.X-sX/2-5, (pos.Y+sY/2)-(sY*(hum.Health/hum.MaxHealth))); obj.Health.Color = Color3.new(0,1,0)
+                local mag = (Vector2.new(pos.X, pos.Y)-(Camera.ViewportSize/2)).Magnitude
+                if mag < distHead then distHead = mag; target = head end
+            else obj.Box.Visible = false; obj.Line.Visible = false; obj.Health.Visible = false end
+        else obj.Box.Visible = false; obj.Line.Visible = false; obj.Health.Visible = false end
+    end
+
+    if target then
+        local tCF = CFrame.new(Camera.CFrame.Position, target.Position)
+        if Settings.Aimlock then Camera.CFrame = tCF elseif Settings.Aimbot then Camera.CFrame = Camera.CFrame:Lerp(tCF, 0.15) end
+    end
+
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+        local hum = LocalPlayer.Character.Humanoid; local hrp = LocalPlayer.Character.HumanoidRootPart
+        if Settings.SpeedEnabled then hum.WalkSpeed = Settings.WalkSpeed end
+        if Settings.Spinbot then 
+            hrp.CFrame *= CFrame.Angles(0, math.rad(Settings.SpinSpeed), 0) 
+            if Settings.YeetForce then
+                for _, p in pairs(Players:GetPlayers()) do
+                    if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                        local eh = p.Character.HumanoidRootPart
+                        if (hrp.Position - eh.Position).Magnitude < 10 then eh.Velocity = Vector3.new(0, 2000, 0) end
+                    end
+                end
+            end
+        end
+        if Settings.InfJump and hrp.Velocity.Y < 0 then hrp.Velocity = Vector3.new(hrp.Velocity.X, Settings.FallDelay, hrp.Velocity.Z) end
+    end
+end)
+
+RunService.Stepped:Connect(function()
+    if Settings.Noclip and LocalPlayer.Character then
+        for _, v in pairs(LocalPlayer.Character:GetDescendants()) do if v:IsA("BasePart") then v.CanCollide = false end end
+    end
+end)
+
+UIS.JumpRequest:Connect(function() if Settings.InfJump and LocalPlayer.Character then LocalPlayer.Character.Humanoid:ChangeState("Jumping") end end)
